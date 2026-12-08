@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-palette="dreamy" data-bg="clouds">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamSpace — Seu pequeno universo digital</title>
+  <meta name="description" content="DreamSpace: plataforma de organização pessoal, criatividade e registro de experiências." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Decorative floating background elements -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="deco deco-star s1">✦</span>
+    <span class="deco deco-star s2">✧</span>
+    <span class="deco deco-star s3">✦</span>
+    <span class="deco deco-flower f1">❀</span>
+    <span class="deco deco-flower f2">✿</span>
+    <div class="deco-cloud c1"></div>
+    <div class="deco-cloud c2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <span class="brand-icon">
+            <i data-lucide="sparkles"></i>
+          </span>
+          <div class="brand-text">
+            <span class="brand-name">DreamSpace</span>
+            <span class="brand-sub">universo digital</span>
+          </div>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Fechar menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-nav="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-nav="diary">
+          <i data-lucide="book-heart"></i>
+          <span>Diário Pessoal</span>
+        </button>
+        <button class="nav-item" data-nav="visionboard">
+          <i data-lucide="layout-grid"></i>
+          <span>Mural dos Sonhos</span>
+        </button>
+        <button class="nav-item" data-nav="wishlist">
+          <i data-lucide="heart-handshake"></i>
+          <span>Lista de Desejos</span>
+        </button>
+        <button class="nav-item" data-nav="organizer">
+          <i data-lucide="check-square"></i>
+          <span>Organizador</span>
+        </button>
+        <button class="nav-item" data-nav="timecapsule">
+          <i data-lucide="hourglass"></i>
+          <span>Cápsula do Tempo</span>
+        </button>
+        <button class="nav-item" data-nav="entertainment">
+          <i data-lucide="gamepad-2"></i>
+          <span>Entretenimento</span>
+        </button>
+        <button class="nav-item" data-nav="settings">
+          <i data-lucide="palette"></i>
+          <span>Personalização</span>
+        </button>
+        <button class="nav-item" data-nav="account">
+          <i data-lucide="user-cog"></i>
+          <span>Minha Conta</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-notice" title="Seus dados são sincronizados com segurança na nuvem">
+          <i data-lucide="cloud"></i>
+          <div>
+            <strong>Nuvem Segura</strong>
+            <p>Sincronização automática protegida por RLS.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-greeting">
+            <h1 id="topbarTitle">Dashboard</h1>
+            <p id="topbarClock" class="topbar-clock"></p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="sync-pill sync-saved" id="syncStatusPill" title="Status da sincronização na nuvem">
+            <i data-lucide="cloud-check"></i>
+            <span>Alterações salvas</span>
+          </div>
+          <button class="icon-btn" id="themeToggleBtn" title="Alternar modo claro/escuro" aria-label="Alternar modo claro/escuro">
+            <i data-lucide="moon" id="themeIcon"></i>
+          </button>
+          <button class="profile-pill" id="profilePillBtn" data-nav="account" title="Ir para Minha Conta">
+            <img id="topbarAvatar" src="" alt="Foto de perfil" class="avatar-sm" />
+            <span id="topbarUserName">Sonhadora</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="main-content" id="appView" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modal Container -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-btn sm" id="modalCloseBtn" aria-label="Fechar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/supabase-client.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/modules/auth.js"></script>
+  <script src="js/modules/migration.js"></script>
+  <script src="js/modules/account.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/diary.js"></script>
+  <script src="js/modules/visionboard.js"></script>
+  <script src="js/modules/wishlist.js"></script>
+  <script src="js/modules/organizer.js"></script>
+  <script src="js/modules/timecapsule.js"></script>
+  <script src="js/modules/entertainment/data.js"></script>
+  <script src="js/modules/entertainment/raffles.js"></script>
+  <script src="js/modules/entertainment/games.js"></script>
+  <script src="js/modules/entertainment/quizzes.js"></script>
+  <script src="js/modules/entertainment/creative.js"></script>
+  <script src="js/modules/entertainment.js"></script>
+  <script src="js/modules/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
