@@ -1,0 +1,26 @@
+# Variáveis de ambiente e credenciais
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependências e builds
+node_modules/
+dist/
+build/
+
+# Netlify local
+.netlify/
+
+# Logs e arquivos temporários
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -11,7 +11,6 @@ function translateAuthError(msg = '') {
   if (m.includes('email not confirmed')) return 'Confirme seu e-mail antes de entrar.';
   if (m.includes('user already registered')) return 'Já existe uma conta cadastrada com este e-mail.';
   if (m.includes('password should be at least')) return 'A senha deve ter pelo menos 6 caracteres.';
-  if (m.includes('rate limit')) return 'Muitas tentativas seguidas. Aguarde alguns instantes.';
   return msg || 'Ocorreu um erro. Tente novamente.';
 }
 
@@ -79,7 +78,7 @@ function renderLoginForm() {
         Entrar
       </button>
       <button type="button" class="btn btn-soft" id="googleLoginBtn" style="width:100%; margin-bottom:14px;">
-        <i data-lucide="chrome"></i> Entrar com Google
+        <i data-lucide="globe"></i> Entrar com Google
       </button>
       <p style="text-align:center; font-size:0.86rem; color:var(--text-secondary);">
         Ainda não tem conta? <button type="button" id="goRegisterBtn" style="color:var(--accent-hover); font-weight:700;">Criar minha conta</button>

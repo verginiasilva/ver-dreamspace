@@ -10,6 +10,7 @@
 
 html, body {
   height: 100%;
+  overflow-x: hidden;
   font-family: var(--font-sans);
   background-color: var(--bg-app);
   color: var(--text-primary);
@@ -916,13 +917,46 @@ img {
     display: inline-grid;
   }
   .topbar {
-    padding: 12px 16px;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .topbar-left {
+    min-width: 0;
+    flex: 1;
+  }
+  .topbar-greeting {
+    min-width: 0;
+  }
+  .topbar-greeting h1 {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-clock {
+    display: none;
+  }
+  .topbar-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .sync-pill {
+    padding: 6px 8px;
+  }
+  .sync-pill span {
+    display: none;
+  }
+  #topbarUserName {
+    max-width: 78px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .local-banner {
-    margin: 12px 16px 0;
+    margin: 12px 14px 0;
   }
   .main-content {
-    padding: 16px 16px 40px;
+    padding: 14px 14px 40px;
   }
   .grid-2, .grid-3, .grid-4 {
     grid-template-columns: 1fr;
